@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>DF System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<div class="decoracion">
+    <span class="corazon">💖Dal Franco 💖</span>
+    <span class="jazmin">🌸</span>
+    <span class="corazon">💖</span>
+    <span class="jazmin">🤍</span>
+    <span class="corazon">💖Dal Franco 💖</span>
+</div>
+<body>
+
+<div id="login">
+    <h1>DF System</h1>
+    <input type="text" id="usuario" placeholder="Usuario">
+    <input type="password" id="password" placeholder="Contraseña">
+    <button onclick="login()">Ingresar</button>
+</div>
+
+<div id="sistema" style="display:none;">
+    <h1>DF System</h1>
+
+    <button onclick="logout()">🚪 Salir</button>
+
+    <h3 id="fecha"></h3>
+
+<div id="mensajeMotivacional"></div>
+
+    <h2>📌 Tareas de hoy</h2>
+    <ul id="tareas"></ul>
+
+<h2>📅 Agenda</h2>
+
+<input type="date" id="fechaAgenda">
+<input type="text" id="textoAgenda" placeholder="Tarea...">
+<button onclick="guardarAgenda()">Guardar</button>
+
+<ul id="listaAgenda"></ul>
+
+    <h2>📥 Cargar pedidos</h2>
+    <input type="file" id="archivo" accept=".csv">
+    <button onclick="cargarArchivo()">Cargar</button>
+
+    <h2>✍️ Cargar pedido manual</h2>
+<input type="text" id="cliente" placeholder="Cliente">
+<input type="text" id="producto" placeholder="Producto">
+<input type="number" id="cantidad" placeholder="Cantidad">
+
+<button onclick="agregarPedidoManual()">Agregar</button>
+
+    <h2>📊 Pedidos</h2>
+    <table id="tablaPedidos">
+    <thead>
+        <tr>
+            <th>N°</th>
+            <th>Fecha Pedido</th>
+            <th>Cliente</th>
+            <th>Producto</th>
+            <th>Cant. Pedida</th>
+            <th>Cant. Entregada</th>
+            <th>Faltante</th>
+            <th>Fecha Entrega</th>
+            <th>OTIF</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<h3>📅 OTIF acumulado</h3>
+
+<input type="date" id="fechaFiltro">
+<button onclick="mostrarOTIF()">Calcular OTIF</button>
+
+<p id="resultadoOTIF"></p>
+
+<h2>📊 Gráficos</h2>
+
+<canvas id="graficoProductos"></canvas>
+<canvas id="graficoOTIF"></canvas>
+
+<h2>📤 Reportes</h2>
+
+<button onclick="window.print()">🖨️ Imprimir</button>
+<button onclick="exportarCSV()">📁 Exportar Excel</button>
+<button onclick="generarPDF()">📄 Generar PDF</button>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <h2 id="resultadoOTIF">OTIF TOTAL: 0%</h2>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
